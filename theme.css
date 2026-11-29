@@ -1115,6 +1115,13 @@ body:not(.is-grabbing) .workspace-leaf-content[data-type="outline"] .tree-item-s
     border-radius: var(--radius-m);
 }
 
+/* The file name of an expanded result (backlinks, search) has no active pill behind it,
+   but Obsidian colors it with --nav-item-color-active, which this theme sets to white in
+   light mode. Use the normal text color instead. */
+.search-result:not(.is-collapsed) .search-result-file-title {
+    color: var(--text-normal);
+}
+
 .search-input-container input {
     border-radius: var(--sw-pill);
     padding-inline-start: 32px;
