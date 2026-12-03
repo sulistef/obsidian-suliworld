@@ -623,6 +623,28 @@ body.sw-h1-rule .markdown-source-view.mod-cm6 .HyperMD-header-1 {
     vertical-align: 0.3em;
 }
 
+/* Fold chevrons: Obsidian puts them just before the heading text, where the
+   H2 square, the H5 dash and the H4 pill padding sit. Move them back by that
+   width so every chevron lines up in the margin, next to the marker. */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+    --sw-fold-shift: 1.04em; /* square 0.62em + gap 0.42em */
+}
+
+.markdown-rendered h4 {
+    --sw-fold-shift: 0.55em; /* pill padding */
+}
+
+.markdown-rendered h5,
+.markdown-source-view.mod-cm6 .HyperMD-header-5 {
+    --sw-fold-shift: 1.35em; /* dash 0.9em + gap 0.45em */
+}
+
+.markdown-rendered :is(h2, h4, h5) .heading-collapse-indicator,
+.markdown-source-view.mod-cm6 :is(.HyperMD-header-2, .HyperMD-header-5) .cm-fold-indicator .collapse-indicator {
+    translate: calc(-1 * var(--sw-fold-shift)) 0;
+}
+
 /* h6 = site "eyebrow" */
 .markdown-rendered h6,
 .markdown-source-view.mod-cm6 .HyperMD-header-6 {
