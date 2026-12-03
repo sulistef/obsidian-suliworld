@@ -106,7 +106,7 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 
 ## Changelog
 
-### Unreleased
+### 1.0.4
 
 - Heading fold chevrons line up in the margin instead of covering the H2 square, the H5 dash, or the edge of the H4 pill.
 - `theme.css` is about 200 KB lighter: Newsreader ships with its optical size pinned, its weights unchanged.
