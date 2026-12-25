@@ -1,33 +1,36 @@
 # Suliworld
 
-A warm, editorial theme for [Obsidian](https://obsidian.md), based on the design of [suliworld.com](https://www.suliworld.com): cream paper, forest green, a touch of orange, and serif accents.
+An editorial theme for [Obsidian](https://obsidian.md) inspired by [Suliworld 2027](https://www.suliworld.com). Arctic pairs ice blue with plum text in light mode and deep blue with coral links in dark mode.
 
 > [!TIP]
 > **Companion plugin: [Suliworld Signifiers](https://github.com/sulistef/obsidian-suliworld-signifiers)**
 >
 > The theme handles the overall appearance. The companion plugin defines, draws and manages bullet journal signifiers, including their symbols, colors, size and interactions. Configure them in Settings → Suliworld Signifiers.
 
-![Suliworld, light mode (Cream)](images/cream.png)
-
 ## Features
 
-- **Two light variants.** *Cream* (white sidebars, pill tabs) and *Forest* (deep green ribbon and sidebars, orange-underlined tabs).
-- **Dark mode with floating cards.** Rounded panes float on a near-black canvas (desktop only).
-- **Editorial headings.** Each level has its own look: a large light H1 with an optional divider, an orange mark before H2, forest green H3, a peach chip for H4, an orange dash for H5, and small caps for H6.
+- **Arctic light and dark.** Orange underlines mark the active tab. IBM Plex Mono sets tabs, status labels and code.
+- **Classic palettes.** Cream and Forest remain available in light mode, Night in dark mode.
+- **Floating cards.** Rounded panes float above the canvas in dark mode on desktop.
+- **Editorial headings.** Fraunces for the note title and H1–H3, an optional H1 divider, an orange mark before H2, a peach chip for H4, a dash for H5 and small caps for H6.
 - **Accent titles.** Italic text inside a heading is set in the display serif, in orange:
   `# Slow software. *Why patience ships better apps*`
 - **Tinted callouts.** Note in blue, tip in mint, warning in peach, question in lavender, quote in yellow.
-- **Peach blockquotes** in the display serif, **dark code blocks** in iA Writer Duo, and embedded notes shown as a dark green card.
+- **Tinted blockquotes** in the display font, dark code blocks and embedded note cards.
 - **Pill highlights.** `==Highlighted text==` sits in a rounded pill with room around the words, in a warm yellow (deep ochre in dark mode). A highlight that wraps gets one pill per line.
 - **Folder colors.** Each folder in the file explorer gets a colored mark and a tinted guide line, automatically or by folder name (see below).
-- **Five font pairings**, all bundled: no network access is needed.
+- **Six font pairings**, all bundled: no network access is needed.
 - **Mobile-friendly.** Heading sizes scale down on phones.
+
+### Classic palettes (screenshots from 1.0)
+
+![Cream](images/cream.png)
 
 | Forest variant | Dark mode |
 | --- | --- |
 | ![Forest variant](images/forest.png) | ![Dark mode](images/dark.png) |
 
-## Video
+## Video (classic palettes)
 
 A tour of Cream, Forest and Night: warm paper, editorial headings, bundled fonts and note styles.
 
@@ -71,12 +74,14 @@ Available colors: `--sw-fc-mint`, `--sw-fc-lavender`, `--sw-fc-orange`, `--sw-fc
 Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin to customize the theme:
 
 - Font pairing for light mode and for dark mode:
-  - A · Outfit × Newsreader (light default)
-  - B · Manrope × Instrument Serif (dark default)
+  - F · Outfit × Fraunces (default in both modes)
+  - A · Outfit × Newsreader
+  - B · Manrope × Instrument Serif
   - C · Plus Jakarta Sans × Young Serif
   - D · Hanken Grotesk × Gloock
   - E · Albert Sans × DM Mono
-- Light mode variant: Cream or Forest
+- Light mode variant: Arctic (default), Cream or Forest
+- Dark mode variant: Arctic (default) or Night
 - Floating cards: dark mode only, always, or never
 - Folder colors: automatic or off
 - External link icon: ↗ arrow in the link color, none, or Obsidian's default
@@ -105,6 +110,11 @@ The script embeds the fonts from `fonts/` as base64, because Obsidian themes can
 Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the same version (for example `1.0.1`). The release workflow attaches `manifest.json` and `theme.css` to a GitHub release.
 
 ## Changelog
+
+### 1.1.0
+
+- Added Arctic light and dark palettes, Fraunces headings and IBM Plex Mono labels and code.
+- Existing Style Settings selections are respected. To match the new site, select Arctic and pairing F in both modes.
 
 ### 1.0.4
 
@@ -136,3 +146,5 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 The theme is released under the [MIT License](LICENSE).
 
 The bundled fonts are licensed under the SIL Open Font License 1.1. See [fonts/OFL.txt](fonts/OFL.txt) for their copyright notices: Outfit, Newsreader, Manrope, Instrument Serif, Plus Jakarta Sans, Young Serif, Hanken Grotesk, Gloock, Albert Sans, DM Mono, and iA Writer Duo.
+
+Additional font licenses: [Fraunces](fonts/Fraunces-LICENSE.txt) and [IBM Plex Mono](fonts/IBM-Plex-Mono-LICENSE.txt).
