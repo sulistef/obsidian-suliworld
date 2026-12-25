@@ -12,11 +12,14 @@ settings:
     -
         id: sw-light-font
         title: Light mode fonts
-        description: Text × display pairing (heading accents, quotes, drop cap)
+        description: Text × display pairing for titles, quotes and drop caps
         type: class-select
         allowEmpty: false
-        default: sw-lf-a
+        default: sw-lf-f
         options:
+            -
+                label: F · Outfit × Fraunces
+                value: sw-lf-f
             -
                 label: A · Outfit × Newsreader
                 value: sw-lf-a
@@ -37,8 +40,11 @@ settings:
         title: Dark mode fonts
         type: class-select
         allowEmpty: false
-        default: sw-df-b
+        default: sw-df-f
         options:
+            -
+                label: F · Outfit × Fraunces
+                value: sw-df-f
             -
                 label: A · Outfit × Newsreader
                 value: sw-df-a
@@ -63,17 +69,33 @@ settings:
     -
         id: sw-light-variant
         title: Light mode variant
-        description: Cream (white sidebars, pill tabs) or Forest (deep green sidebars, orange-underlined tabs)
+        description: Arctic (ice blue), Cream (warm paper) or Forest (green sidebars)
         type: class-select
         allowEmpty: false
-        default: sw-light-cream
+        default: sw-light-arctic
         options:
+            -
+                label: Arctic
+                value: sw-light-arctic
             -
                 label: Cream
                 value: sw-light-cream
             -
                 label: Forest
                 value: sw-light-forest
+    -
+        id: sw-dark-variant
+        title: Dark mode variant
+        type: class-select
+        allowEmpty: false
+        default: sw-dark-arctic
+        options:
+            -
+                label: Arctic
+                value: sw-dark-arctic
+            -
+                label: Night
+                value: sw-dark-night
     -
         id: sw-cards
         title: Floating cards
@@ -136,30 +158,30 @@ settings:
     -
         id: sw-plain-quotes
         title: Plain blockquotes
-        description: Replaces the editorial quote (peach box, display font) with a classic blockquote
+        description: Replaces the editorial quote (tinted box, display font) with a classic blockquote
         type: class-toggle
         default: false
     -
         id: sw-plain-embeds
         title: Plain embeds
-        description: Replaces the dark green card around embedded notes with a neutral frame
+        description: Replaces the dark card around embedded notes with a neutral frame
         type: class-toggle
         default: false
 */
 
 /* =========================================================
    Suliworld — Obsidian theme
-   Light = "Cream" (or the "Forest" variant), dark = "Night cards".
+   Arctic by default. Classic palettes: Cream, Forest and Night.
    Tokens mirror the stylesheet of https://www.suliworld.com.
    Fonts are embedded at the end of theme.css by build.sh.
    ========================================================= */
 
 /* ---------- Shared tokens ---------- */
 body {
-    /* Pairing A by default, see the pairing blocks below */
+    /* Pairing F by default, see the pairing blocks below */
     --sw-font-sans: "Outfit";
-    --sw-font-display: "Newsreader";
-    --sw-display-style: italic;
+    --sw-font-display: "Fraunces";
+    --sw-display-style: normal;
 
     --font-text-theme: var(--sw-font-sans), system-ui, -apple-system, sans-serif;
     --font-interface-theme: var(--sw-font-sans), system-ui, -apple-system, sans-serif;
@@ -247,10 +269,21 @@ body {
 }
 
 /* ---------- Font pairings (same as suliworld.com) ---------- */
-body.theme-dark {
-    --sw-font-sans: "Manrope";
-    --sw-font-display: "Instrument Serif";
-    --sw-display-style: italic;
+/* Use display headings only with F. Explicit A–E selections keep their original hierarchy. */
+body.theme-light:not(.sw-lf-a, .sw-lf-b, .sw-lf-c, .sw-lf-d, .sw-lf-e),
+body.theme-dark:not(.sw-df-a, .sw-df-b, .sw-df-c, .sw-df-d, .sw-df-e) {
+    --inline-title-font: var(--sw-font-display-stack);
+    --h1-font: var(--sw-font-display-stack);
+    --h2-font: var(--sw-font-display-stack);
+    --h3-font: var(--sw-font-display-stack);
+    --inline-title-weight: 650;
+    --h1-weight: 650;
+    --h2-weight: 650;
+    --h3-weight: 650;
+    --inline-title-line-height: 1.1;
+    --h1-line-height: 1.1;
+    --sw-title-spacing: -0.025em;
+    --sw-title-axes: "SOFT" 55;
 }
 
 body.theme-light.sw-lf-a,
@@ -480,6 +513,80 @@ body.theme-dark {
     --checkbox-marker-color: var(--sw-bg);
 }
 
+/* Arctic follows suliworld2027/assets/css/arctic.css. Negative selectors
+   also enable it when Style Settings is absent. */
+body.theme-light:not(.sw-light-cream, .sw-light-forest) {
+    --sw-bg: #e1eff8;
+    --sw-bg-2: #d5e9f9;
+    --sw-surface: #f4faff;
+    --sw-text: #321631;
+    --sw-body: #311d33;
+    --sw-meta: #504255;
+    --sw-muted: #55455c;
+    --sw-subtle: #695a71;
+    --sw-border: #aac5db;
+    --sw-border-strong: #87a8c1;
+    --sw-accent: #ac3208;
+    --sw-green: #321631;
+    --sw-green-2: #442543;
+    --sw-on-ink: #e1eff8;
+    --sw-quote-bg: var(--sw-surface);
+    --accent-h: 15;
+    --accent-s: 91%;
+    --accent-l: 35%;
+}
+
+body.theme-dark:not(.sw-dark-night) {
+    --sw-bg: #10242e;
+    --sw-bg-2: #162e3c;
+    --sw-surface: #1c3441;
+    --sw-text: #f6f1fa;
+    --sw-body: #e6edf7;
+    --sw-meta: #bfced9;
+    --sw-muted: #c2d1df;
+    --sw-subtle: #aec1cf;
+    --sw-border: #415867;
+    --sw-border-strong: #647b89;
+    --sw-accent: #ff936d;
+    --sw-green: #10242e;
+    --sw-green-2: #284554;
+    --sw-on-ink: #10242e;
+    --sw-quote-bg: #284554;
+    --interactive-accent: var(--sw-accent);
+    --interactive-accent-hover: #ffab8e;
+    --text-on-accent: var(--sw-bg);
+    --accent-l: 71%;
+}
+
+body:is(.theme-light:not(.sw-light-cream, .sw-light-forest), .theme-dark:not(.sw-dark-night)) {
+    --sw-orange: #ff531d;
+    --sw-accent-soft: #ff936d;
+    --sw-link: var(--sw-accent);
+    --sw-heading-green: var(--sw-text);
+    --sw-ink: var(--sw-text);
+    --sw-canvas: var(--sw-bg);
+    --sw-on-green: #f6f1fa;
+    --sw-on-green-muted: #c2d1df;
+    --sw-pre-bg: #10242e;
+    --sw-code-normal: #e6edf7;
+    --sw-code-comment: #aec1cf;
+    --sw-code-operator: #bfced9;
+    --sw-code-punctuation: #bfced9;
+    --sw-label-font: "IBM Plex Mono", ui-monospace, monospace;
+    --font-monospace-theme: var(--sw-label-font);
+    --h6-font: var(--sw-label-font);
+    --sw-pill: 6px;
+    --radius-l: 10px;
+    --radius-xl: 12px;
+    --tab-background-active: transparent;
+    --tab-text-color-active: var(--sw-text);
+    --tab-text-color-focused-active: var(--sw-text);
+    --tab-text-color-focused-active-current: var(--sw-text);
+    --sw-tab-shadow: inset 0 -2px var(--sw-orange);
+    --background-modifier-hover: color-mix(in srgb, var(--sw-text) 7%, transparent);
+    --text-selection: color-mix(in srgb, var(--sw-accent) 20%, transparent);
+}
+
 /* Shared derived tokens */
 .theme-light,
 .theme-dark {
@@ -552,14 +659,17 @@ body.is-frameless .view-content * {
     background: var(--text-selection);
 }
 
-/* ---------- Headings ----------
-   Each level gets its own signature from the site:
-   h1 large light title with an optional hairline, h2 orange logo-mark,
-   h3 forest green, h4 peach chip, h5 accent with a dash, h6 eyebrow. */
+/* ---------- Headings ---------- */
+.inline-title,
+.markdown-rendered :is(h1, h2, h3),
+.markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
+    font-variation-settings: var(--sw-title-axes, normal);
+}
+
 .inline-title,
 .markdown-rendered h1,
 .markdown-source-view.mod-cm6 .HyperMD-header-1 {
-    letter-spacing: -0.04em;
+    letter-spacing: var(--sw-title-spacing, -0.04em);
     text-wrap: balance;
 }
 
@@ -717,13 +827,13 @@ body:not(.sw-link-native, .sw-link-none) .external-link::after {
     color: var(--sw-accent);
 }
 
-/* ---------- Blockquote: peach editorial quote ---------- */
+/* ---------- Blockquote: editorial quote ---------- */
 body:not(.sw-plain-quotes) .markdown-rendered blockquote {
     margin: 1.6em 0;
     padding: 20px 26px;
     border: 0;
     border-radius: var(--radius-xl);
-    background: var(--sw-tint-peach);
+    background: var(--sw-quote-bg, var(--sw-tint-peach));
     font-family: var(--sw-font-display-stack);
     font-style: var(--sw-display-style);
     font-size: 1.3em;
@@ -742,8 +852,8 @@ body:not(.sw-plain-quotes) .markdown-rendered blockquote > :last-child {
 /* CodeMirror sets the line's padding inline (hanging indent), so the
    background is widened with side shadows instead of padding. */
 body:not(.sw-plain-quotes) .markdown-source-view.mod-cm6 .HyperMD-quote {
-    background: var(--sw-tint-peach);
-    box-shadow: -22px 0 0 var(--sw-tint-peach), 22px 0 0 var(--sw-tint-peach);
+    background: var(--sw-quote-bg, var(--sw-tint-peach));
+    box-shadow: -22px 0 0 var(--sw-quote-bg, var(--sw-tint-peach)), 22px 0 0 var(--sw-quote-bg, var(--sw-tint-peach));
     font-family: var(--sw-font-display-stack);
     font-style: var(--sw-display-style);
     font-size: 1.2em;
@@ -961,7 +1071,7 @@ body:not(.sw-plain-embeds) .internal-embed.markdown-embed .markdown-embed-title 
 .markdown-rendered mark,
 .markdown-source-view.mod-cm6 .cm-highlight {
     padding: 0.06em 0.42em;
-    border-radius: var(--sw-pill);
+    border-radius: 999px;
     color: var(--sw-text);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -991,7 +1101,13 @@ body:not(.sw-plain-embeds) .internal-embed.markdown-embed .markdown-embed-title 
     border-radius: var(--radius-xl);
 }
 
-/* ---------- Tabs: pill nav ---------- */
+/* ---------- Tabs and labels ---------- */
+.workspace .mod-root .workspace-tab-header-inner-title,
+.status-bar,
+.nav-folder.mod-root > .nav-folder-title {
+    font-family: var(--sw-label-font, var(--font-interface));
+}
+
 .workspace .mod-root .workspace-tab-header-container {
     padding-inline-end: 8px;
     border-bottom: 1px solid var(--sw-border);
@@ -1013,8 +1129,8 @@ body:not(.sw-plain-embeds) .internal-embed.markdown-embed .markdown-embed-title 
 
 .workspace .mod-root .workspace-tab-header.is-active {
     border-radius: var(--sw-pill);
-    background: var(--sw-green);
-    box-shadow: none;
+    background: var(--tab-background-active);
+    box-shadow: var(--sw-tab-shadow, none);
 }
 
 .workspace .mod-root .workspace-tab-header:not(.is-active):hover {
@@ -1028,7 +1144,7 @@ body:not(.sw-plain-embeds) .internal-embed.markdown-embed .markdown-embed-title 
 }
 
 .workspace .mod-root .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button) {
-    color: #ffffff;
+    color: var(--tab-text-color-focused-active-current);
 }
 
 .workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
