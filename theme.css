@@ -1443,6 +1443,7 @@ body.theme-light.sw-light-forest :is(.workspace-split.mod-sidedock, .workspace-r
     --vault-profile-color-hover: var(--sw-on-green);
 
     /* Obsidian resolves these on body, so they're restated here */
+    --highlight-background: var(--text-highlight-bg);
     --tab-background-active: rgba(251, 247, 240, 0.1);
     --tab-text-color: var(--sw-on-green-muted);
     --tab-text-color-focused: var(--sw-on-green-muted);
