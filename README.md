@@ -115,6 +115,8 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 
 - Added Arctic light and dark palettes, Fraunces headings and IBM Plex Mono labels and code.
 - Existing Style Settings selections are respected. To match the new site, select Arctic and pairing F in both modes.
+- Note names above expanded search results and backlinks are readable again in every palette (they blended into the background). Thanks to [@rtm](https://github.com/rtm) for the fix ([#1](https://github.com/sulistef/obsidian-suliworld/pull/1)).
+- The matched word in search results and backlinks is readable in the Forest sidebars (it was light text on bright yellow).
 
 ### 1.0.4
 
