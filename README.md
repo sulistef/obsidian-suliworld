@@ -9,17 +9,17 @@ An editorial theme for [Obsidian](https://obsidian.md) inspired by [Suliworld 20
 
 ## Features
 
-- **Arctic light and dark.** Orange underlines mark the active tab. IBM Plex Mono sets tabs, status labels and code.
+- **Arctic light and dark.** Orange underlines mark the active tab. IBM Plex Mono sets code.
 - **Classic palettes.** Cream and Forest remain available in light mode, Night in dark mode.
 - **Floating cards.** Rounded panes float above the canvas in dark mode on desktop.
-- **Editorial headings.** Fraunces for the note title and H1–H3, an optional H1 divider, an orange mark before H2, a peach chip for H4, a dash for H5 and small caps for H6.
+- **Suliworld fonts.** Suliworld Sans for text and interface, Suliworld Serif for titles and quotes, each with true italics and weights from 100 to 900. They are bundled: no network access is needed.
+- **Editorial headings.** Suliworld Serif for the note title and H1–H3, an optional H1 divider, an orange mark before H2, a peach chip for H4, a dash for H5 and small caps for H6.
 - **Accent titles.** Italic text inside a heading is set in the display serif, in orange:
   `# Slow software. *Why patience ships better apps*`
 - **Tinted callouts.** Note in blue, tip in mint, warning in peach, question in lavender, quote in yellow.
 - **Tinted blockquotes** in the display font, dark code blocks and embedded note cards.
 - **Pill highlights.** `==Highlighted text==` sits in a rounded pill with room around the words, in a warm yellow (deep ochre in dark mode). A highlight that wraps gets one pill per line.
 - **Folder colors.** Each folder in the file explorer gets a colored mark and a tinted guide line, automatically or by folder name (see below).
-- **Six font pairings**, all bundled: no network access is needed.
 - **Mobile-friendly.** Heading sizes scale down on phones.
 
 ### Classic palettes (screenshots from 1.0)
@@ -73,13 +73,6 @@ Available colors: `--sw-fc-mint`, `--sw-fc-lavender`, `--sw-fc-orange`, `--sw-fc
 
 Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin to customize the theme:
 
-- Font pairing for light mode and for dark mode:
-  - F · Outfit × Fraunces (default in both modes)
-  - A · Outfit × Newsreader
-  - B · Manrope × Instrument Serif
-  - C · Plus Jakarta Sans × Young Serif
-  - D · Hanken Grotesk × Gloock
-  - E · Albert Sans × DM Mono
 - Light mode variant: Arctic (default), Cream or Forest
 - Dark mode variant: Arctic (default) or Night
 - Floating cards: dark mode only, always, or never
@@ -110,6 +103,13 @@ The script embeds the fonts from `fonts/` as base64, because Obsidian themes can
 Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the same version (for example `1.0.1`). The release workflow attaches `manifest.json` and `theme.css` to a GitHub release.
 
 ## Changelog
+
+### 1.2.0
+
+- The theme now uses its own fonts, Suliworld Sans (text, interface, tabs and labels) and Suliworld Serif (titles, quotes and drop caps), in every palette. Both have true italics.
+- Removed the six font pairings and their Style Settings options. Selections saved for them no longer have any effect.
+- Code keeps its monospaced fonts: IBM Plex Mono in Arctic, iA Writer Duo in the classic palettes.
+- `theme.css` is about 115 KB lighter.
 
 ### 1.1.0
 
@@ -147,6 +147,4 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 
 The theme is released under the [MIT License](LICENSE).
 
-The bundled fonts are licensed under the SIL Open Font License 1.1. See [fonts/OFL.txt](fonts/OFL.txt) for their copyright notices: Outfit, Newsreader, Manrope, Instrument Serif, Plus Jakarta Sans, Young Serif, Hanken Grotesk, Gloock, Albert Sans, DM Mono, and iA Writer Duo.
-
-Additional font licenses: [Fraunces](fonts/Fraunces-LICENSE.txt) and [IBM Plex Mono](fonts/IBM-Plex-Mono-LICENSE.txt).
+The bundled fonts are licensed under the SIL Open Font License 1.1. Their copyright notices and licenses: [Suliworld Sans and Suliworld Serif](fonts/Suliworld-OFL.txt) (based on Figtree and Literata), [IBM Plex Mono](fonts/IBM-Plex-Mono-LICENSE.txt) and [iA Writer Duo](fonts/OFL.txt).

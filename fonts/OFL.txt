@@ -2,39 +2,10 @@ Fonts embedded in theme.css (from the fonts/ folder)
 =====================================================
 
 All fonts below are licensed under the SIL Open Font License, Version 1.1,
-reproduced in full at the end of this file. The Google Fonts files are the
-latin subsets served by Google Fonts; the iA Writer Duo files are the
+reproduced in full at the end of this file. The iA Writer Duo files are the
 unmodified webfonts from https://github.com/iaolo/iA-Fonts.
-
-Outfit
-Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
-
-Newsreader
-Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
-
-Manrope
-Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
-
-Instrument Serif
-Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
-
-Plus Jakarta Sans
-Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
-
-Young Serif
-Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
-
-Hanken Grotesk
-Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
-
-Gloock
-Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
-
-Albert Sans
-Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)
-
-DM Mono
-Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+Suliworld Sans and Suliworld Serif: see Suliworld-OFL.txt.
+IBM Plex Mono: see IBM-Plex-Mono-LICENSE.txt.
 
 iA Writer Duo
 Copyright © 2018 Information Architects Inc. with Reserved Font Name "iA Writer"

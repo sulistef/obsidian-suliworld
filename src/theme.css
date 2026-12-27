@@ -4,63 +4,6 @@ name: Suliworld
 id: suliworld
 settings:
     -
-        id: sw-typography
-        title: Typography
-        type: heading
-        level: 2
-        collapsed: false
-    -
-        id: sw-light-font
-        title: Light mode fonts
-        description: Text × display pairing for titles, quotes and drop caps
-        type: class-select
-        allowEmpty: false
-        default: sw-lf-f
-        options:
-            -
-                label: F · Outfit × Fraunces
-                value: sw-lf-f
-            -
-                label: A · Outfit × Newsreader
-                value: sw-lf-a
-            -
-                label: B · Manrope × Instrument Serif
-                value: sw-lf-b
-            -
-                label: C · Plus Jakarta Sans × Young Serif
-                value: sw-lf-c
-            -
-                label: D · Hanken Grotesk × Gloock
-                value: sw-lf-d
-            -
-                label: E · Albert Sans × DM Mono
-                value: sw-lf-e
-    -
-        id: sw-dark-font
-        title: Dark mode fonts
-        type: class-select
-        allowEmpty: false
-        default: sw-df-f
-        options:
-            -
-                label: F · Outfit × Fraunces
-                value: sw-df-f
-            -
-                label: A · Outfit × Newsreader
-                value: sw-df-a
-            -
-                label: B · Manrope × Instrument Serif
-                value: sw-df-b
-            -
-                label: C · Plus Jakarta Sans × Young Serif
-                value: sw-df-c
-            -
-                label: D · Hanken Grotesk × Gloock
-                value: sw-df-d
-            -
-                label: E · Albert Sans × DM Mono
-                value: sw-df-e
-    -
         id: sw-layout
         title: Layout
         type: heading
@@ -178,9 +121,9 @@ settings:
 
 /* ---------- Shared tokens ---------- */
 body {
-    /* Pairing F by default, see the pairing blocks below */
-    --sw-font-sans: "Outfit";
-    --sw-font-display: "Fraunces";
+    /* Suliworld Sans for text and interface, Suliworld Serif for display */
+    --sw-font-sans: "Suliworld Sans";
+    --sw-font-display: "Suliworld Serif";
     --sw-display-style: normal;
 
     --font-text-theme: var(--sw-font-sans), system-ui, -apple-system, sans-serif;
@@ -206,16 +149,10 @@ body {
 
     --bold-weight: 600;
     --inline-title-size: 2.5em;
-    --inline-title-weight: 300;
-    --inline-title-line-height: 1.05;
     --h1-size: 2.25em;
-    --h1-weight: 300;
-    --h1-line-height: 1.05;
     --h2-size: 1.6em;
-    --h2-weight: 600;
     --h2-line-height: 1.15;
     --h3-size: 1.3em;
-    --h3-weight: 600;
     --h3-line-height: 1.2;
     --h4-size: 1.12em;
     --h4-weight: 600;
@@ -268,10 +205,8 @@ body {
     --sw-code-value: #e3daff;
 }
 
-/* ---------- Font pairings (same as suliworld.com) ---------- */
-/* Use display headings only with F. Explicit A–E selections keep their original hierarchy. */
-body.theme-light:not(.sw-lf-a, .sw-lf-b, .sw-lf-c, .sw-lf-d, .sw-lf-e),
-body.theme-dark:not(.sw-df-a, .sw-df-b, .sw-df-c, .sw-df-d, .sw-df-e) {
+/* ---------- Display headings ---------- */
+body {
     --inline-title-font: var(--sw-font-display-stack);
     --h1-font: var(--sw-font-display-stack);
     --h2-font: var(--sw-font-display-stack);
@@ -283,42 +218,6 @@ body.theme-dark:not(.sw-df-a, .sw-df-b, .sw-df-c, .sw-df-d, .sw-df-e) {
     --inline-title-line-height: 1.1;
     --h1-line-height: 1.1;
     --sw-title-spacing: -0.025em;
-    --sw-title-axes: "SOFT" 55;
-}
-
-body.theme-light.sw-lf-a,
-body.theme-dark.sw-df-a {
-    --sw-font-sans: "Outfit";
-    --sw-font-display: "Newsreader";
-    --sw-display-style: italic;
-}
-
-body.theme-light.sw-lf-b,
-body.theme-dark.sw-df-b {
-    --sw-font-sans: "Manrope";
-    --sw-font-display: "Instrument Serif";
-    --sw-display-style: italic;
-}
-
-body.theme-light.sw-lf-c,
-body.theme-dark.sw-df-c {
-    --sw-font-sans: "Plus Jakarta Sans";
-    --sw-font-display: "Young Serif";
-    --sw-display-style: normal;
-}
-
-body.theme-light.sw-lf-d,
-body.theme-dark.sw-df-d {
-    --sw-font-sans: "Hanken Grotesk";
-    --sw-font-display: "Gloock";
-    --sw-display-style: normal;
-}
-
-body.theme-light.sw-lf-e,
-body.theme-dark.sw-df-e {
-    --sw-font-sans: "Albert Sans";
-    --sw-font-display: "DM Mono";
-    --sw-display-style: italic;
 }
 
 /* ---------- Light: Cream ---------- */
@@ -572,9 +471,7 @@ body:is(.theme-light:not(.sw-light-cream, .sw-light-forest), .theme-dark:not(.sw
     --sw-code-comment: #aec1cf;
     --sw-code-operator: #bfced9;
     --sw-code-punctuation: #bfced9;
-    --sw-label-font: "IBM Plex Mono", ui-monospace, monospace;
-    --font-monospace-theme: var(--sw-label-font);
-    --h6-font: var(--sw-label-font);
+    --font-monospace-theme: "IBM Plex Mono", ui-monospace, monospace;
     --sw-pill: 6px;
     --radius-l: 10px;
     --radius-xl: 12px;
@@ -660,12 +557,6 @@ body.is-frameless .view-content * {
 }
 
 /* ---------- Headings ---------- */
-.inline-title,
-.markdown-rendered :is(h1, h2, h3),
-.markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
-    font-variation-settings: var(--sw-title-axes, normal);
-}
-
 .inline-title,
 .markdown-rendered h1,
 .markdown-source-view.mod-cm6 .HyperMD-header-1 {
@@ -1105,7 +996,7 @@ body:not(.sw-plain-embeds) .internal-embed.markdown-embed .markdown-embed-title 
 .workspace .mod-root .workspace-tab-header-inner-title,
 .status-bar,
 .nav-folder.mod-root > .nav-folder-title {
-    font-family: var(--sw-label-font, var(--font-interface));
+    font-family: var(--font-interface);
 }
 
 .workspace .mod-root .workspace-tab-header-container {
