@@ -1,21 +1,11 @@
-Fonts embedded in theme.css (from the fonts/ folder)
-=====================================================
-
-All fonts below are licensed under the SIL Open Font License, Version 1.1,
-reproduced in full at the end of this file. The iA Writer Duo files are the
-unmodified webfonts from https://github.com/iaolo/iA-Fonts.
-Suliworld Sans and Suliworld Serif: see Suliworld-OFL.txt.
-IBM Plex Mono: see IBM-Plex-Mono-LICENSE.txt.
-
-iA Writer Duo
-Copyright © 2018 Information Architects Inc. with Reserved Font Name "iA Writer"
-Based on IBM Plex Typeface, Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
-
------------------------------------------------------------------------
+Copyright 2026 The Suliworld Fonts Project Authors (https://suliworld.com)
+Suliworld Sans is based on Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Suliworld Serif is based on Literata: Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
+Suliworld Mono is based on Geist Mono: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

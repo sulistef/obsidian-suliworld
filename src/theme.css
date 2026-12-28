@@ -121,14 +121,15 @@ settings:
 
 /* ---------- Shared tokens ---------- */
 body {
-    /* Suliworld Sans for text and interface, Suliworld Serif for display */
+    /* Suliworld Sans for text and interface, Suliworld Serif for display,
+       Suliworld Mono for code */
     --sw-font-sans: "Suliworld Sans";
     --sw-font-display: "Suliworld Serif";
     --sw-display-style: normal;
 
     --font-text-theme: var(--sw-font-sans), system-ui, -apple-system, sans-serif;
     --font-interface-theme: var(--sw-font-sans), system-ui, -apple-system, sans-serif;
-    --font-monospace-theme: "iA Writer Duo", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-monospace-theme: "Suliworld Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --sw-font-display-stack: var(--sw-font-display), Georgia, "Times New Roman", serif;
 
     --sw-green: #1f3b2d;
@@ -471,7 +472,6 @@ body:is(.theme-light:not(.sw-light-cream, .sw-light-forest), .theme-dark:not(.sw
     --sw-code-comment: #aec1cf;
     --sw-code-operator: #bfced9;
     --sw-code-punctuation: #bfced9;
-    --font-monospace-theme: "IBM Plex Mono", ui-monospace, monospace;
     --sw-pill: 6px;
     --radius-l: 10px;
     --radius-xl: 12px;

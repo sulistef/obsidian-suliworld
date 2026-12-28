@@ -9,10 +9,10 @@ An editorial theme for [Obsidian](https://obsidian.md) inspired by [Suliworld 20
 
 ## Features
 
-- **Arctic light and dark.** Orange underlines mark the active tab. IBM Plex Mono sets code.
+- **Arctic light and dark.** Orange underlines mark the active tab.
 - **Classic palettes.** Cream and Forest remain available in light mode, Night in dark mode.
 - **Floating cards.** Rounded panes float above the canvas in dark mode on desktop.
-- **Suliworld fonts.** Suliworld Sans for text and interface, Suliworld Serif for titles and quotes, each with true italics and weights from 100 to 900. They are bundled: no network access is needed.
+- **Suliworld fonts.** Suliworld Sans for text and interface, Suliworld Serif for titles and quotes, Suliworld Mono for code, each with true italics and weights from 100 to 900. They are bundled: no network access is needed.
 - **Editorial headings.** Suliworld Serif for the note title and H1–H3, an optional H1 divider, an orange mark before H2, a peach chip for H4, a dash for H5 and small caps for H6.
 - **Accent titles.** Italic text inside a heading is set in the display serif, in orange:
   `# Slow software. *Why patience ships better apps*`
@@ -104,6 +104,11 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 
 ## Changelog
 
+### 1.3.0
+
+- Code is now set in Suliworld Mono in every palette, with true italics and code ligatures (`->`, `=>`, `!=`, `<=` and others). Copied text is unchanged. To turn the ligatures off, add a CSS snippet: `.markdown-rendered code, .cm-inline-code, .HyperMD-codeblock { font-variant-ligatures: none; }`.
+- IBM Plex Mono and iA Writer Duo are no longer bundled. `theme.css` is about 35 KB lighter.
+
 ### 1.2.0
 
 - The theme now uses its own fonts, Suliworld Sans (text, interface, tabs and labels) and Suliworld Serif (titles, quotes and drop caps), in every palette. Both have true italics.
@@ -147,4 +152,4 @@ Bump `version` in `manifest.json`, rebuild, commit, then push a tag with the sam
 
 The theme is released under the [MIT License](LICENSE).
 
-The bundled fonts are licensed under the SIL Open Font License 1.1. Their copyright notices and licenses: [Suliworld Sans and Suliworld Serif](fonts/Suliworld-OFL.txt) (based on Figtree and Literata), [IBM Plex Mono](fonts/IBM-Plex-Mono-LICENSE.txt) and [iA Writer Duo](fonts/OFL.txt).
+The bundled fonts, Suliworld Sans, Suliworld Serif and Suliworld Mono (based on Figtree, Literata and Geist Mono), are licensed under the SIL Open Font License 1.1. See [fonts/OFL.txt](fonts/OFL.txt) for the copyright notices and license.
